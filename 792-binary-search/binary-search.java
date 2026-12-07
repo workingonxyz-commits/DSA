@@ -1,17 +1,18 @@
 class Solution {
     public int search(int[] nums, int target) {
-        int low=0;
-        int high=nums.length-1;
-        while(low<=high){
-            int mid=low+(high-low)/2;
-            if(nums[mid]==target){
-                return mid;
-            }
-            else if(nums[mid]<target){
-                low=mid+1;
-            }
-            else{
-                high=mid-1;
+        int s=0;
+        int l=nums.length-1;
+        if(nums[0]==target){
+            return 0;
+        }
+        while(s<=l){
+            int m=s+(l-s)/2;
+            if(nums[m]==target){
+                return m;
+            }else if(nums[m]<target){
+                s=m+1;
+            }else{
+                l=m-1;
             }
         }
         return -1;
