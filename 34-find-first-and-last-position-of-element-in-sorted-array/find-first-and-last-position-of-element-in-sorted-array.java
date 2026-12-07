@@ -1,44 +1,45 @@
 class Solution {
-    public int firstocc(int[] nums, int target) {
-        int l=0;
-        int h=nums.length-1;
-        int ans=-1;
-        while(l<=h){
-            int m=l+(h-l)/2;
+    public int firstocc(int[] nums, int target){
+        int s=0;
+        int l=nums.length-1;
+        int res=-1;
+        while(s<=l){
+            int m= s+(l-s)/2;
             if(nums[m]==target){
-                ans=m;
-                h=m-1;
+                res=m;
+                l=m-1;
             }else if(nums[m]<target){
-                l=m+1;
+                s=m+1;
             }else{
-                h=m-1;
+                l=m-1;
             }
         }
-        return ans; 
+        return res;
     }
-    public int lastocc(int[] nums, int target){
-        int l=0;
-        int h=nums.length-1;
-        int ans=-1;
-        while(l<=h){
-            int m=l+(h-l)/2;
+    public int lastocc(int[] nums,int target){
+        int s=0;
+        int l=nums.length-1;
+        int res=-1;
+        while(s<=l){
+            int m=s+(l-s)/2;
             if(nums[m]==target){
-                ans=m;
-                l=m+1;
+                res=m;
+                s=m+1;
             }else if(nums[m]<target){
-                l=m+1;
+                s=m+1;
             }else{
-                h=m-1;
+                l=m-1;
             }
         }
-        return ans;
+        return res;
     }
     public int[] searchRange(int[] nums, int target) {
-        int a=firstocc(nums, target);
+        int a=firstocc(nums,target);
         if(a==-1){
             return new int[]{-1,-1};
         }
         int b=lastocc(nums,target);
         return new int[]{a,b};
+
     }
 }
