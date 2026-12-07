@@ -3,20 +3,20 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        int l=1;
-        int h=n-1;
+        int s=1;
+        int l=n;
         int res=n;
-        while(l<=h){
-            int m=l+(h-l)/2;
-            if(isBadVersion(m)){
+        while(s<l){
+            int m=s+(l-s)/2;
+            if(isBadVersion(m)==true){
                 res=m;
-                h=m-1;
-            }
-            else{
-                l=m+1;
+                l=m;
 
             }
+          else{
+            s=m+1;
+          }
         }
-        return res;
+        return s;
     }
 }
